@@ -1,0 +1,4 @@
+from ament_cmake.build_type import build_type
+
+# Use python build type
+build_type('ament_python')

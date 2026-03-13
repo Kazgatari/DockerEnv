@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gemini Vision Visual Tester</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="layout">
+      <section class="panel upload-panel">
+        <h1>Gemini Vision Test Space</h1>
+        <p class="sub">
+          Upload an image, publish it to <code>/camera/color/image_raw</code>, then inspect
+          detections from <code>/gemini_vision/detections</code>.
+        </p>
+
+        <form id="uploadForm" class="upload-form">
+          <label for="imageInput" class="dropzone" id="dropzone">
+            <input id="imageInput" name="image" type="file" accept="image/*" required />
+            <span>Drop image here or click to browse</span>
+            <small>PNG, JPG, WEBP supported</small>
+          </label>
+          <button id="processBtn" type="submit">Run Pipeline</button>
+        </form>
+
+        <div id="statusBox" class="status idle">Idle</div>
+
+        <div class="metrics" id="metrics">
+          <div><span>Gemini</span><strong id="mGemini">-</strong></div>
+          <div><span>SAM3</span><strong id="mSam3">-</strong></div>
+          <div><span>Total</span><strong id="mTotal">-</strong></div>
+          <div><span>Objects</span><strong id="mObjects">-</strong></div>
+          <div><span>Relations</span><strong id="mRelations">-</strong></div>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="result-header">
+          <h2>Overlay Preview</h2>
+          <button id="downloadBtn" disabled>Download Result</button>
+        </div>
+        <div class="image-wrap">
+          <img id="resultImage" alt="Annotated output" />
+          <div id="placeholder">Annotated result appears here</div>
+        </div>
+      </section>
+
+      <section class="panel attrs-panel">
+        <h2>Detected Objects</h2>
+        <div id="objectList" class="object-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+# Multi-stage Dockerfile for ROS2 Gemini Vision Service
+# Base: Official ROS2 Humble image (no local dependencies)
+
+FROM ros:humble-ros-core as base
+
+# Install essential packages
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    python3-dev \
+    git \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install colcon and ROS2 build tools
+RUN apt-get update && apt-get install -y \
+    python3-colcon-common-extensions \
+    && rm -rf /var/lib/apt/lists/*
+
+# Stage 1: Build ROS2 message definitions
+FROM base as msg_builder
+
+WORKDIR /ros2_ws
+
+# Copy message package
+COPY ros2_ws_new/src/gemini_vision_msgs ./src/gemini_vision_msgs
+
+# Build message package
+RUN bash -c 'source /opt/ros/humble/setup.bash && colcon build --packages-select gemini_vision_msgs'
+
+# Stage 2: Runtime environment with Python dependencies
+FROM base as runtime
+
+# Install additional ROS2 packages in runtime
+RUN apt-get update && apt-get install -y \
+    python3-colcon-common-extensions \
+    ros-humble-sensor-msgs \
+    ros-humble-cv-bridge \
+    ros-humble-geometry-msgs \
+    ros-humble-builtin-interfaces \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages for Gemini API and SAM3 (Transformers)
+RUN pip install --no-cache-dir \
+    google-generativeai \
+    transformers \
+    accelerate \
+    torch \
+    torchvision \
+    pillow \
+    opencv-python \
+    numpy \
+    pytest
+
+# Copy built message packages from builder
+COPY --from=msg_builder /ros2_ws/install /ros2_ws/install
+
+WORKDIR /ros2_ws
+
+# Copy source code
+COPY ros2_ws_new/src ./src
+
+# Build the gemini vision node
+RUN bash -c 'source /opt/ros/humble/setup.bash && \
+    source install/setup.bash && \
+    colcon build --packages-select ros2_gemini_vision_node'
+
+# Setup entrypoint to source all necessary environments
+RUN echo '#!/bin/bash\n\
+source /opt/ros/humble/setup.bash\n\
+source /ros2_ws/install/setup.bash\n\
+exec "$@"' > /entrypoint.sh && chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+
+# Default command: run the gemini vision node directly using the full path
+CMD ["/ros2_ws/install/ros2_gemini_vision_node/bin/gemini_vision_node"]

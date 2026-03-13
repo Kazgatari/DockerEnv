@@ -1,0 +1,35 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+ros2_ws_new/build/
+ros2_ws_new/install/
+ros2_ws_new/log/
+
+# Docker / local runtime artifacts
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

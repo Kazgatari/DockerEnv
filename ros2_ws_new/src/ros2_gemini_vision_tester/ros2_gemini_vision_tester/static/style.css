@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg: #f6f7f3;
+  --ink: #1f2328;
+  --ink-soft: #46515c;
+  --accent: #ff6f3c;
+  --accent-2: #008f8c;
+  --panel: #ffffffcc;
+  --line: #dce3e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 10%, #ffe9df 0, transparent 45%),
+    radial-gradient(circle at 80% 80%, #d6f5f2 0, transparent 50%), var(--bg);
+  min-height: 100vh;
+}
+
+.bg-orb {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.orb-a {
+  top: -120px;
+  left: -120px;
+  background: #ff6f3c;
+}
+
+.orb-b {
+  bottom: -150px;
+  right: -90px;
+  background: #008f8c;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 320px 1fr 360px;
+  padding: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  padding: 16px;
+  box-shadow: 0 8px 20px #00000012;
+  animation: slideIn 420ms ease both;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+}
+
+.sub {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  background: #eef3f6;
+  border: 1px solid #d5dee5;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.upload-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dropzone {
+  border: 2px dashed #b7c6d1;
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropzone:hover,
+.dropzone.drag {
+  border-color: var(--accent-2);
+  background: #ecfcfa;
+}
+
+.dropzone input {
+  display: none;
+}
+
+button {
+  font-family: 'Space Grotesk', sans-serif;
+  background: linear-gradient(135deg, var(--accent), #ff985c);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.88rem;
+  padding: 9px 10px;
+  border-radius: 8px;
+}
+
+.status.idle {
+  background: #ebf1f5;
+}
+
+.status.processing {
+  background: #fff2d9;
+}
+
+.status.ok {
+  background: #dcf7ef;
+}
+
+.status.error {
+  background: #ffdede;
+}
+
+.metrics {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.metrics div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e7edf2;
+}
+
+.metrics span {
+  color: var(--ink-soft);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.image-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 420px;
+  background: #f6f9fb;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+#resultImage {
+  width: 100%;
+  height: auto;
+  display: none;
+}
+
+#placeholder {
+  color: #61707d;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.object-list {
+  display: grid;
+  gap: 10px;
+  max-height: 74vh;
+  overflow: auto;
+}
+
+.object-card {
+  border: 1px solid #d8e1e8;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fbfdff;
+}
+
+.object-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  background: #e8f8f7;
+  border: 1px solid #c8ebe9;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.attr-line,
+.rel-line {
+  font-size: 0.9rem;
+  color: #34414d;
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .image-wrap {
+    min-height: 300px;
+  }
+}

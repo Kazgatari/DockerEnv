@@ -1,0 +1,49 @@
+# Multi-stage Dockerfile for ROS2 Gemini Vision Web Tester
+# This container publishes uploaded images and renders detection overlays from /gemini_vision/detections.
+
+FROM ros:humble-ros-core as base
+
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    python3-dev \
+    python3-colcon-common-extensions \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM base as msg_builder
+
+WORKDIR /ros2_ws
+COPY ros2_ws_new/src/gemini_vision_msgs ./src/gemini_vision_msgs
+RUN bash -c 'source /opt/ros/humble/setup.bash && colcon build --packages-select gemini_vision_msgs'
+
+FROM base as runtime
+
+RUN apt-get update && apt-get install -y \
+    ros-humble-sensor-msgs \
+    ros-humble-std-msgs \
+    libglib2.0-0 \
+    libgl1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    flask \
+    numpy \
+    opencv-python-headless \
+    pillow
+
+COPY --from=msg_builder /ros2_ws/install /ros2_ws/install
+
+WORKDIR /ros2_ws
+COPY ros2_ws_new/src ./src
+
+RUN bash -c 'source /opt/ros/humble/setup.bash && \
+    source install/setup.bash && \
+    colcon build --packages-select ros2_gemini_vision_tester'
+
+RUN echo '#!/bin/bash\n\
+source /opt/ros/humble/setup.bash\n\
+source /ros2_ws/install/setup.bash\n\
+exec "$@"' > /entrypoint.sh && chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/ros2_ws/install/ros2_gemini_vision_tester/bin/gemini_vision_tester"]
