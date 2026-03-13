@@ -1,9 +1,8 @@
 # Setup
 
-1. Copy Dockerfile and ros2_ws_new into folder with docker-compose.yaml file
-2. Copy gemini service from Docker-compose.md into docker-comnpose.yaml file
-3. Add gemini_vision_msgs package to main ROS2 pipeline and build with colcon
-4. Add .env file (or save directly into local env) and add:
+1. git clone https://github.com/Kazgatari/DockerEnv.git
+2. cd DockerEnv    (if not already inside DockerEnv) 
+3. Add .env file (or save directly into local env) and add:
 
    ```dotenv
    GOOGLE_API_KEY=AI...
@@ -19,7 +18,6 @@
       1. Make sure to first agree to facebook/SAM3 Licence : <https://huggingface.co/facebook/sam3>
 5. Build container with: "docker-compose build --no-cache" 
    1. "--no-cache" is optional
-  2. Make sure both ROS2 services run on the same Docker network (`ros2-net`) and use the same `ROS_DOMAIN_ID`
 6. Start container with: "docker-compose up -d"
    1. "-d" is optional (for clear console => no logs)
 
